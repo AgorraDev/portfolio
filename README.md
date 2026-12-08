@@ -1,24 +1,27 @@
 # Portfolio
 
-Static one-page portfolio for Hagen Mensa-Annan. Astro 7, Tailwind CSS 4, TypeScript, deployed to Cloudflare Workers (static assets).
+Static one-page portfolio for Hagen Mensa-Annan. Astro 7, Tailwind CSS 4, strict TypeScript, no client JS frameworks.
 
-## Develop
+## Commands
 
-Requires Node 24 (`.nvmrc`).
+- `npm run dev` start the dev server
+- `npm run build` / `npm run preview` build and serve `dist/`
+- `npm run format` fix formatting
+- `npm run verify` format check + `astro check` + build (run before every commit; CI runs the same)
 
-```sh
-npm ci
-npm run dev
-npm run verify   # format check + astro check + build
-```
+## Where content lives
 
-## Content
+- `src/site.ts` name, role, contact links, hero and About copy, analytics token
+- `src/content/projects/*.md` projects (schema in `src/content.config.ts`; `draft: true` hides one)
+- `src/data/experience.ts` and `src/data/skills.ts` experience timeline and skills
+- `src/styles/global.css` design tokens (`@theme`)
 
-- Identity and links: `src/site.ts`
-- Projects: `src/content/projects/*.md`
-- Experience and skills: `src/data/`
-- Optional resume: add `public/resume.pdf` (a redacted copy) and the Resume button appears on next build.
+## Resume
+
+Add a redacted `public/resume.pdf` (no phone number or postcode; this repo is public). The Resume button in the hero appears automatically once the file exists and is hidden otherwise. Do not commit a placeholder.
 
 ## Deploy
 
-Cloudflare dashboard, Workers & Pages, import this repo. Worker name `portfolio` (matches `wrangler.jsonc`), build command `npm run build`, deploy command `npx wrangler deploy`, build variable `NODE_VERSION=24`. After the first deploy, set `SITE_URL` in `astro.config.mjs` (and the Sitemap line in `public/robots.txt`) to the real URL.
+Deployed to Cloudflare Workers (static assets) through the Git integration; `npm run deploy` runs `wrangler deploy`. When the domain changes, update `SITE_URL` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt` together.
+
+Analytics: paste the Cloudflare Web Analytics token into `analyticsToken` in `src/site.ts`. The beacon is only rendered in production builds and only when a token is set.
