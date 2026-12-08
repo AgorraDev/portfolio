@@ -1,9 +1,18 @@
 ---
-// STUB: replaced by the page-composition work package.
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { site } from '@/site';
+import Hero from '@/components/sections/Hero.astro';
+import Projects from '@/components/sections/Projects.astro';
+import Experience from '@/components/sections/Experience.astro';
+import Skills from '@/components/sections/Skills.astro';
+import About from '@/components/sections/About.astro';
+import Contact from '@/components/sections/Contact.astro';
 ---
 
-<BaseLayout title={`${site.name} — ${site.role}`}>
-  <h1 class="text-ink bg-bg">{site.name}</h1>
+<BaseLayout path="/">
+  <Hero />
+  <Projects />
+  <Experience />
+  <Skills />
+  <About />
+  <Contact />
 </BaseLayout>
