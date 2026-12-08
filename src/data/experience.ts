@@ -7,6 +7,8 @@ export interface TimelineEntry {
   start: string;
   end: string | 'Present';
   summary?: string;
+  /** Up to ~3 short bullet points under the summary. */
+  bullets?: string[];
   detail?: string[];
 }
 
