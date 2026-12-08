@@ -1,0 +1,37 @@
+---
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+import SEO from '@/components/SEO.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { site } from '@/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  path?: string;
+}
+
+const { title, description = site.description, ogImage, path } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO title={title} description={description} ogImage={ogImage} path={path} />
+    <Font cssVariable="--font-archivo" preload />
+    <!-- INSERTION POINT (head): favicon links etc. belong in SEO.astro, not here. -->
+  </head>
+  <body>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <!-- INSERTION POINT (analytics): Cloudflare Web Analytics beacon goes here, just before
+         </body>, rendered only when site.analyticsToken is set and import.meta.env.PROD. -->
+  </body>
+</html>

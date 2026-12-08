@@ -1,0 +1,13 @@
+---
+// STUB: replaced by the SEO work package. Keep the Props interface compatible.
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  path?: string;
+}
+const { title = 'Portfolio', description = '' } = Astro.props;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
