@@ -1,0 +1,14 @@
+---
+import Section from '@/components/Section.astro';
+import { site } from '@/site';
+
+const paragraphs = site.about.filter((p) => p.trim() !== '');
+---
+
+<Section index={4} title="About" id="about">
+  <div class="max-w-[62ch] space-y-4">
+    {paragraphs.map((p, i) => (
+      <p class:list={[i === 0 && 'text-lg leading-normal lg:text-xl']}>{p}</p>
+    ))}
+  </div>
+</Section>

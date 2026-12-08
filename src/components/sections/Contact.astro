@@ -1,0 +1,38 @@
+---
+import Section from '@/components/Section.astro';
+import TextLink from '@/components/TextLink.astro';
+import { site } from '@/site';
+
+const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const rows = [
+  { label: 'Email', href: `mailto:${site.email}`, text: site.email, external: false },
+  { label: 'GitHub', href: site.github, text: display(site.github), external: true },
+  { label: 'LinkedIn', href: site.linkedin, text: display(site.linkedin), external: true },
+];
+---
+
+<Section index={5} title="Contact" id="contact">
+  <p class="max-w-[62ch] text-lg lg:text-xl">
+    Looking for a graduate software engineer? Get in touch.
+  </p>
+  <dl class="mt-8 border-b border-rule">
+    {rows.map((r) => (
+      <div class="grid items-center gap-x-6 gap-y-1 border-t border-rule py-3 sm:min-h-12 sm:grid-cols-[10rem_1fr]">
+        <dt class="text-[0.8125rem] font-semibold tracking-[0.08em] text-muted uppercase">
+          {r.label}
+        </dt>
+        <dd class="[overflow-wrap:anywhere]">
+          <TextLink href={r.href} external={r.external}>
+            {r.text}
+            {r.external && (
+              <>
+                <span aria-hidden="true"> ↗</span>
+                <span class="sr-only"> (opens in new tab)</span>
+              </>
+            )}
+          </TextLink>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Section>

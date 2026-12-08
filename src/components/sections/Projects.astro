@@ -1,0 +1,17 @@
+---
+import Section from '@/components/Section.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getProjects } from '@/lib/projects';
+
+const projects = await getProjects();
+---
+
+<Section index={1} title="Projects" id="projects">
+  {projects.length > 0 && (
+    <div class="border-t border-rule pt-6 lg:pt-8">
+      {projects.map((project, i) => (
+        <ProjectCard project={project} index={i + 1} />
+      ))}
+    </div>
+  )}
+</Section>
