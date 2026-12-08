@@ -1,5 +1,42 @@
 ---
-// STUB: replaced by the Header work package.
+import { site } from '@/site';
+
+const links = [
+  { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#about', label: 'About' },
+  { href: '#contact', label: 'Contact' },
+];
+
+const linkClass =
+  'inline-flex min-h-11 items-center text-[0.9375rem] leading-none font-medium text-ink underline decoration-transparent decoration-1 underline-offset-[0.35em] transition-[color,text-decoration-color] duration-150 ease-out hover:text-accent-strong hover:decoration-current';
 ---
 
-<header></header>
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-[0.9375rem] focus:font-semibold focus:text-bg focus-visible:outline-accent-strong"
+>
+  Skip to content
+</a>
+<header class="z-40 border-b border-rule bg-bg sm:sticky sm:top-0">
+  <div class="mx-auto flex min-h-14 max-w-page items-center justify-between px-5 sm:px-8 lg:px-12">
+    <a
+      href="#top"
+      class="inline-flex min-h-11 items-center text-base font-semibold tracking-[-0.01em] text-ink"
+    >
+      {site.name}
+    </a>
+    <nav aria-label="Primary">
+      <ul class="flex items-center gap-x-6">
+        {links.map((l) => (
+          <li class:list={[l.href !== '#contact' && 'hidden sm:block']}>
+            <a href={l.href} class={linkClass}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
