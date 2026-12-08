@@ -131,3 +131,39 @@
     display: none;
   }
 }
+
+/* Hero texture: faint notebook dots that fade out below the hero. */
+body {
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 60rem;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at center,
+    rgb(32 30 29 / 0.075) 1.1px,
+    transparent 1.5px
+  );
+  background-size: 22px 22px;
+  background-position: center top;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
+}
+
+/* Circular portrait. */
+.portrait img {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  object-position: 50% 20%;
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
+}
