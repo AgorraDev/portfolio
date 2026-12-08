@@ -10,6 +10,10 @@ export interface TimelineEntry {
   /** Up to ~3 short bullet points under the summary. */
   bullets?: string[];
   detail?: string[];
+  /** Optional links shown under the entry, e.g. a live client site. */
+  links?: { href: string; label: string }[];
+  /** Short muted note after the links. */
+  linkNote?: string;
 }
 
 export const experience: TimelineEntry[] = [
@@ -19,12 +23,14 @@ export const experience: TimelineEntry[] = [
     org: 'Self-employed',
     start: 'Jan 2026',
     end: 'Present',
-    summary: 'Client websites, built in Astro.',
+    summary: 'Client websites in Astro and WordPress.',
     bullets: [
       'Two clients so far, one on an ongoing maintenance contract.',
       'Took each site from client interviews and Figma mockups through to build and hosting.',
       'WordPress performance work: raised the mobile PageSpeed score from 17 to 95.',
     ],
+    links: [{ href: 'https://www.norfolksnowsports.com', label: 'Norfolk Snowsports Club' }],
+    linkNote: 'Client reference available',
   },
   {
     kind: 'work',

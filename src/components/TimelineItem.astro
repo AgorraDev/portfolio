@@ -1,5 +1,6 @@
 ---
 import type { TimelineEntry } from '@/data/experience';
+import TextLink from '@/components/TextLink.astro';
 
 interface Props {
   entry: TimelineEntry;
@@ -33,6 +34,16 @@ const showRange = dates.length === 2 && entry.start !== entry.end;
           <li>{b}</li>
         ))}
       </ul>
+    )}
+    {entry.links && entry.links.length > 0 && (
+      <p class="mt-1 flex flex-wrap items-center gap-x-6 text-[0.9375rem]">
+        {entry.links.map((l) => (
+          <TextLink href={l.href} external class="inline-flex min-h-11 items-center">
+            {l.label}
+          </TextLink>
+        ))}
+        {entry.linkNote && <span class="text-muted">{entry.linkNote}</span>}
+      </p>
     )}
     {entry.detail && entry.detail.length > 0 && (
       <p class="mt-2 text-sm text-muted">{entry.detail.join(' · ')}</p>

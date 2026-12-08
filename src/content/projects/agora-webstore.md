@@ -1,8 +1,8 @@
 ---
 title: Agora Webstore
-summary: A live streetwear store for my own brand, built and run solo with AI assistance. Astro and React storefront, Django REST API on PostgreSQL, Stripe Checkout and Tax, plus CI/CD, deploys and tested database backups.
+summary: A live streetwear store for my own brand. AI wrote most of the code; I led the design, managed the AI's work and handled everything that needed a human in the loop, setting up Stripe payments, a Neon Postgres database, Fly.io hosting and Cloudflare.
 context: Personal project, live
-role: Solo build (AI-assisted)
+role: Solo, AI-built
 metrics:
   - 700+ backend tests (pytest)
   - 35+ Playwright end-to-end tests
@@ -12,9 +12,9 @@ stack:
   - Astro
   - React
   - Django REST Framework
-  - PostgreSQL
+  - Neon Postgres
   - Stripe
-  - Playwright
+  - Fly.io
 liveUrl: https://agorawebstore.com
 order: 1
 ---
