@@ -24,12 +24,6 @@ const rows = [
         <dd class="[overflow-wrap:anywhere]">
           <TextLink href={r.href} external={r.external}>
             {r.text}
-            {r.external && (
-              <>
-                <span aria-hidden="true"> ↗</span>
-                <span class="sr-only"> (opens in new tab)</span>
-              </>
-            )}
           </TextLink>
         </dd>
       </div>

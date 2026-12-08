@@ -61,8 +61,6 @@ const hasLinks = links.length > 0 || Boolean(d.linkNote) || d.caseStudy;
         {links.map((l) => (
           <TextLink href={l.href} external>
             {l.label}
-            <span aria-hidden="true"> ↗</span>
-            <span class="sr-only"> (opens in new tab)</span>
           </TextLink>
         ))}
         {d.linkNote && <span class="text-muted">{d.linkNote}</span>}
