@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import ButtonLink from '@/components/ButtonLink.astro';
+import TextLink from '@/components/TextLink.astro';
+import portrait from '@/assets/images/hagen.jpg';
+import { hasResume } from '@/lib/resume';
+import { site } from '@/site';
+
+const [first, ...rest] = site.name.split(' ');
+const last = rest.join(' ');
+---
+
+<div class="mx-auto w-full max-w-(--container-page) px-(--spacing-gutter) pt-10 pb-14 lg:pt-20 lg:pb-24">
+  <p class="text-ink flex items-center gap-3 text-sm font-medium">
+    <span class="bg-accent inline-block size-2 shrink-0 rounded-full" aria-hidden="true"></span>
+    {site.availability}
+  </p>
+
+  <div class="mt-8 grid grid-cols-[auto_1fr] items-start gap-x-5 lg:mt-10 lg:grid-cols-12 lg:gap-x-8">
+    <figure class="outline-rule order-first m-0 mt-1 shrink-0 outline outline-offset-4 lg:order-last lg:col-span-3 lg:col-start-10 lg:mt-3 lg:mr-2">
+      <Image
+        src={portrait}
+        alt={`Portrait of ${site.name}`}
+        width={400}
+        height={500}
+        widths={[200, 400, 800]}
+        sizes="(min-width: 64rem) 240px, 88px"
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="block h-auto w-22 object-cover lg:w-full"
+      />
+    </figure>
+
+    <div class="min-w-0 lg:col-span-9">
+      <h1 class="text-ink text-[2rem] leading-[0.95] whitespace-nowrap font-bold tracking-tight sm:text-6xl lg:text-8xl">
+        <span class="block">{first}</span>
+        <span class="block">{last}</span>
+      </h1>
+      <p class="text-ink mt-4 text-lg font-medium lg:mt-6 lg:text-2xl">
+        {site.role}
+        <span class="text-muted font-normal"> · {site.tagline}</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="mt-6 max-w-[62ch] lg:mt-8">
+    <span class="bg-accent block h-0.5 w-6" aria-hidden="true"></span>
+    <p class="text-ink mt-5 text-lg leading-snug">{site.hook}</p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+      {hasResume && (
+        <ButtonLink href="/resume.pdf" variant="primary" download>
+          Resume
+        </ButtonLink>
+      )}
+      <TextLink href={`mailto:${site.email}`}>Email</TextLink>
+      <TextLink href={site.github} external>
+        GitHub
+      </TextLink>
+      <TextLink href={site.linkedin} external>
+        LinkedIn
+      </TextLink>
+    </div>
+
+    <p class="text-muted mt-8 text-sm">{site.locations.join(' · ')}</p>
+  </div>
+</div>
