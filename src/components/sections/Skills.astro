@@ -16,12 +16,14 @@ const groups = skills.filter((g) => g.items.length > 0);
           <dd>
             {g.items.map((item, i) => (
               <>
-                {i > 0 && (
-                  <span class="px-1.5 text-muted" aria-hidden="true">
-                    ·
-                  </span>
-                )}
-                <span class="whitespace-nowrap">{item}</span>
+                <span class="whitespace-nowrap">
+                  {item}
+                  {i < g.items.length - 1 && (
+                    <span class="pl-1.5 pr-1.5 text-muted" aria-hidden="true">
+                      ·
+                    </span>
+                  )}
+                </span>
                 {i < g.items.length - 1 && <span class="sr-only">, </span>}
               </>
             ))}

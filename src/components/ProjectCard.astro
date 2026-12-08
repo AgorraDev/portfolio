@@ -46,12 +46,12 @@ const hasLinks = links.length > 0 || Boolean(d.linkNote) || d.caseStudy;
       <ul class="mt-4 flex flex-wrap items-center text-sm" aria-label="Tech stack">
         {d.stack.map((s, i) => (
           <li class="flex items-center">
-            {i > 0 && (
+            <Tag>{s}</Tag>
+            {i < d.stack.length - 1 && (
               <span class="px-2 text-muted" aria-hidden="true">
                 ·
               </span>
             )}
-            <Tag>{s}</Tag>
           </li>
         ))}
       </ul>
