@@ -31,7 +31,13 @@ const { title, description = site.description, ogImage, path } = Astro.props;
       <slot />
     </main>
     <Footer />
-    <!-- INSERTION POINT (analytics): Cloudflare Web Analytics beacon goes here, just before
-         </body>, rendered only when site.analyticsToken is set and import.meta.env.PROD. -->
+    {site.analyticsToken && import.meta.env.PROD && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}
+      />
+    )}
   </body>
 </html>

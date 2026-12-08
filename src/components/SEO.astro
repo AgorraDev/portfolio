@@ -1,13 +1,63 @@
 ---
-// STUB: replaced by the SEO work package. Keep the Props interface compatible.
+import { site } from '@/site';
+
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   path?: string;
+  noindex?: boolean;
 }
-const { title = 'Portfolio', description = '' } = Astro.props;
+
+const {
+  title,
+  description = site.description,
+  ogImage = '/og.png',
+  path = '/',
+  noindex,
+} = Astro.props;
+
+const base = Astro.site ?? new URL('http://localhost:4321');
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.role}`;
+const canonical = new URL(path, base).href;
+const image = new URL(ogImage, base).href;
+const imageAlt = `${site.name}, ${site.role}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  url: base.href,
+  sameAs: [site.github, site.linkedin],
+};
+const hide = noindex ?? path === '/404';
+const isHome = path === '/';
 ---
 
-<title>{title}</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{hide && <meta name="robots" content="noindex" />}
+<meta name="theme-color" content="#f3f2f2" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+{isHome && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

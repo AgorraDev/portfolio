@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Must match SITE_URL in astro.config.mjs; update both when the domain changes.
+Sitemap: https://portfolio.example.workers.dev/sitemap-index.xml
