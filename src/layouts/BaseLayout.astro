@@ -11,9 +11,10 @@ interface Props {
   description?: string;
   ogImage?: string;
   path?: string;
+  noindex?: boolean;
 }
 
-const { title, description = site.description, ogImage, path } = Astro.props;
+const { title, description = site.description, ogImage, path, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -21,7 +22,7 @@ const { title, description = site.description, ogImage, path } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SEO title={title} description={description} ogImage={ogImage} path={path} />
+    <SEO title={title} description={description} ogImage={ogImage} path={path} noindex={noindex} />
     <Font cssVariable="--font-archivo" preload />
     <!-- INSERTION POINT (head): favicon links etc. belong in SEO.astro, not here. -->
   </head>
