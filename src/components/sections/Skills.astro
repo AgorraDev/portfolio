@@ -1,0 +1,33 @@
+---
+import Section from '@/components/Section.astro';
+import { skills } from '@/data/skills';
+
+const groups = skills.filter((g) => g.items.length > 0);
+---
+
+<Section index={3} title="Skills" id="skills">
+  {groups.length > 0 && (
+    <dl class="border-b border-rule">
+      {groups.map((g) => (
+        <div class="grid gap-x-6 gap-y-1 border-t border-rule py-4 sm:grid-cols-[10rem_1fr]">
+          <dt class="text-[0.8125rem] font-semibold tracking-[0.08em] text-muted uppercase sm:pt-1">
+            {g.label}
+          </dt>
+          <dd>
+            {g.items.map((item, i) => (
+              <>
+                {i > 0 && (
+                  <span class="px-1.5 text-muted" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+                <span class="whitespace-nowrap">{item}</span>
+                {i < g.items.length - 1 && <span class="sr-only">, </span>}
+              </>
+            ))}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+</Section>

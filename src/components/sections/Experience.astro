@@ -1,0 +1,29 @@
+---
+import Section from '@/components/Section.astro';
+import TimelineItem from '@/components/TimelineItem.astro';
+import { experience, type TimelineKind } from '@/data/experience';
+
+const groups: { kind: TimelineKind; label: string }[] = [
+  { kind: 'work', label: 'Experience' },
+  { kind: 'education', label: 'Education' },
+  { kind: 'award', label: 'Awards' },
+];
+const visible = groups
+  .map((g) => ({ ...g, entries: experience.filter((e) => e.kind === g.kind) }))
+  .filter((g) => g.entries.length > 0);
+---
+
+<Section index={2} title="Experience & Education" id="experience">
+  {visible.map((g) => (
+    <div class="mt-12 first:mt-0">
+      <h3 class="mb-3 text-[0.8125rem] font-semibold tracking-[0.08em] text-muted uppercase">
+        {g.label}
+      </h3>
+      <ul class="border-b border-rule">
+        {g.entries.map((entry) => (
+          <TimelineItem entry={entry} />
+        ))}
+      </ul>
+    </div>
+  ))}
+</Section>
