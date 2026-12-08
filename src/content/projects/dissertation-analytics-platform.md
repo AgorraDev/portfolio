@@ -1,11 +1,10 @@
 ---
 title: Traceable anomaly detection platform
-summary: Monitors solar and green-energy time series for anomalies using a rule engine plus scikit-learn IsolationForest. I built the full stack alone, with per-row trace IDs so operators can see why and when each decision was made.
+summary: Monitors public Open Power System Data solar and green-energy time series for anomalies using a rule engine plus scikit-learn IsolationForest. I built the full stack alone, with per-row trace IDs so operators can see why and when each decision was made.
 context: MSc dissertation
 role: Solo project
 metrics:
   - 51 pytest tests
-  - Public Open Power System Data
 stack:
   - Python
   - FastAPI
@@ -17,6 +16,7 @@ stack:
   - Celery
   - Docker Compose
 repoUrl: https://github.com/AgorraDev/Dissertation_final_repo
+liveUrl: https://solar-anomaly-detector.co.uk
 order: 1
 ---
 

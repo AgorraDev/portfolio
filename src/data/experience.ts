@@ -19,7 +19,7 @@ export const experience: TimelineEntry[] = [
     org: 'Self-employed',
     start: 'Jan 2026',
     end: 'Present',
-    summary: 'Websites for small-business clients, from first interview to hosting.',
+    summary: 'Websites for clients, from first interview to hosting.',
     bullets: [
       '2 clients, one on an ongoing maintenance contract.',
       'Built Astro sites end to end: client interviews, Figma mockups, build and hosting.',

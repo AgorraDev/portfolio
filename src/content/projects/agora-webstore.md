@@ -5,7 +5,7 @@ context: Personal project, live
 role: Solo build (AI-assisted)
 metrics:
   - 700+ backend tests (pytest)
-  - 38 Playwright end-to-end tests
+  - 35+ Playwright end-to-end tests
   - ~2.2k visitors in the last 30 days
   - First live order
 stack:
