@@ -34,14 +34,24 @@ const hasLinks = links.length > 0 || Boolean(d.linkNote) || d.caseStudy;
     {meta.length > 0 && (
       <p class="mt-1 text-sm text-muted lg:text-[0.9375rem]">{meta.join(' · ')}</p>
     )}
-    <p class="mt-3 max-w-[62ch]">{d.summary}</p>
     {d.metrics.length > 0 && (
-      <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
-        {d.metrics.map((m) => (
-          <li>{m}</li>
+      <ul
+        class="mt-3 flex flex-wrap items-center gap-y-1 text-sm font-semibold"
+        aria-label="Results"
+      >
+        {d.metrics.map((m, i) => (
+          <li class="flex items-center">
+            {m}
+            {i < d.metrics.length - 1 && (
+              <span class="px-2 font-normal text-muted" aria-hidden="true">
+                ·
+              </span>
+            )}
+          </li>
         ))}
       </ul>
     )}
+    <p class="mt-3 max-w-[62ch]">{d.summary}</p>
     {d.stack.length > 0 && (
       <ul class="mt-4 flex flex-wrap items-center text-sm" aria-label="Tech stack">
         {d.stack.map((s, i) => (
@@ -57,14 +67,18 @@ const hasLinks = links.length > 0 || Boolean(d.linkNote) || d.caseStudy;
       </ul>
     )}
     {hasLinks && (
-      <p class="mt-4 flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[0.9375rem]">
+      <p class="mt-2 flex flex-wrap items-center gap-x-6 text-[0.9375rem]">
         {links.map((l) => (
-          <TextLink href={l.href} external>
+          <TextLink href={l.href} external class="inline-flex min-h-11 items-center">
             {l.label}
           </TextLink>
         ))}
         {d.linkNote && <span class="text-muted">{d.linkNote}</span>}
-        {d.caseStudy && <TextLink href={`/projects/${id}`}>Read case study</TextLink>}
+        {d.caseStudy && (
+          <TextLink href={`/projects/${id}`} class="inline-flex min-h-11 items-center">
+            Read case study
+          </TextLink>
+        )}
       </p>
     )}
   </div>

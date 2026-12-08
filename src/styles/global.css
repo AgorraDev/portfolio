@@ -78,3 +78,56 @@
     }
   }
 }
+
+/* Print: a clean, ink-on-white copy for recruiters who print or save as PDF. */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 10.5pt;
+  }
+
+  header,
+  a[href='#main'],
+  a[href='#top'],
+  a[href='/resume.pdf'] {
+    display: none !important;
+  }
+
+  section {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  section > div {
+    padding-top: 1.25rem !important;
+    padding-bottom: 1.25rem !important;
+  }
+
+  article,
+  li {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  a[target='_blank']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    font-weight: 400;
+    color: #333;
+    word-break: break-all;
+  }
+
+  a[target='_blank'] [aria-hidden='true'] {
+    display: none;
+  }
+}

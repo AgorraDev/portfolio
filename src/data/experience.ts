@@ -19,11 +19,11 @@ export const experience: TimelineEntry[] = [
     org: 'Self-employed',
     start: 'Jan 2026',
     end: 'Present',
-    summary: 'Websites for clients, from first interview to hosting.',
+    summary: 'Client websites, built in Astro.',
     bullets: [
-      '2 clients, one on an ongoing maintenance contract.',
-      'Built Astro sites end to end: client interviews, Figma mockups, build and hosting.',
-      'WordPress performance work: PageSpeed (mobile) 17 → 95.',
+      'Two clients so far, one on an ongoing maintenance contract.',
+      'Took each site from client interviews and Figma mockups through to build and hosting.',
+      'WordPress performance work: raised the mobile PageSpeed score from 17 to 95.',
     ],
   },
   {
@@ -33,7 +33,7 @@ export const experience: TimelineEntry[] = [
     start: 'Dec 2024',
     end: 'Present',
     summary:
-      'Owned live operations, resolved payment-system incidents and fixed root causes, and wrote the SOP documentation.',
+      "Running day-to-day operations on shift. When the payment system has gone wrong I've fixed the cause, not just the symptom, and I wrote the SOP documentation.",
   },
   {
     kind: 'education',
@@ -53,11 +53,11 @@ export const experience: TimelineEntry[] = [
   },
   {
     kind: 'award',
-    title: 'Santander "Do It!" grant',
+    title: '"Do It!" grant',
     org: 'Santander',
     start: '',
     end: '',
-    summary: '£2,000.',
+    summary: '£2,000 for upcycling discarded festival equipment into bags.',
   },
   {
     kind: 'award',

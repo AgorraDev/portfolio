@@ -5,24 +5,29 @@ import { site } from '@/site';
 
 const display = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const rows = [
-  { label: 'Email', href: `mailto:${site.email}`, text: site.email, external: false },
-  { label: 'GitHub', href: site.github, text: display(site.github), external: true },
-  { label: 'LinkedIn', href: site.linkedin, text: display(site.linkedin), external: true },
+  { label: 'GitHub', href: site.github, text: display(site.github) },
+  { label: 'LinkedIn', href: site.linkedin, text: display(site.linkedin) },
 ];
 ---
 
 <Section index={5} title="Contact" id="contact">
   <p class="max-w-[62ch] text-lg lg:text-xl">
-    Looking for a graduate software engineer? Get in touch.
+    If you're hiring a graduate software engineer, I'd love to hear from you.
   </p>
-  <dl class="mt-8 border-b border-rule">
+  <a
+    href={`mailto:${site.email}`}
+    class="mt-6 inline-block text-[1.5rem] leading-tight font-semibold tracking-tight [overflow-wrap:anywhere] text-ink underline decoration-accent decoration-1 underline-offset-[0.2em] transition-[color,text-decoration-thickness] duration-150 ease-out hover:text-accent-strong hover:decoration-2 min-[375px]:text-[1.75rem] lg:text-[2rem]"
+  >
+    {site.email}
+  </a>
+  <dl class="mt-10 border-b border-rule">
     {rows.map((r) => (
-      <div class="grid items-center gap-x-6 gap-y-1 border-t border-rule py-3 sm:min-h-12 sm:grid-cols-[10rem_1fr]">
+      <div class="grid min-h-12 items-center gap-x-6 border-t border-rule py-2 sm:grid-cols-[10rem_1fr]">
         <dt class="text-[0.8125rem] font-semibold tracking-[0.08em] text-muted uppercase">
           {r.label}
         </dt>
         <dd class="[overflow-wrap:anywhere]">
-          <TextLink href={r.href} external={r.external}>
+          <TextLink href={r.href} external class="inline-flex min-h-11 items-center">
             {r.text}
           </TextLink>
         </dd>

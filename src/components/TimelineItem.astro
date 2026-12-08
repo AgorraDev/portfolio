@@ -11,17 +11,19 @@ const showRange = dates.length === 2 && entry.start !== entry.end;
 ---
 
 <li class="grid gap-x-6 gap-y-1 border-t border-rule py-5 sm:grid-cols-[10rem_1fr] lg:py-6">
-  <p class="text-sm text-muted tabular-nums lg:text-[0.9375rem]">
-    {showRange ? (
-      <>
-        {entry.start} –{' '}
-        <span class:list={[entry.end === 'Present' && 'font-semibold']}>{entry.end}</span>
-      </>
-    ) : (
-      dates[0]
-    )}
-  </p>
-  <div>
+  {dates.length > 0 && (
+    <p class="text-sm text-muted tabular-nums lg:text-[0.9375rem]">
+      {showRange ? (
+        <>
+          {entry.start} –{' '}
+          <span class:list={[entry.end === 'Present' && 'font-semibold']}>{entry.end}</span>
+        </>
+      ) : (
+        dates[0]
+      )}
+    </p>
+  )}
+  <div class:list={[dates.length === 0 && 'sm:col-start-2']}>
     <h4 class="text-lg leading-snug font-semibold tracking-tight">{entry.title}</h4>
     <p class="text-muted">{entry.org}</p>
     {entry.summary && <p class="mt-2 max-w-[62ch]">{entry.summary}</p>}

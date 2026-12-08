@@ -1,12 +1,12 @@
 ---
 title: Climbing muscle-activation tracker
-summary: IoT system for climbers, made of a wearable device and a phone app, with a Bluetooth Low Energy service streaming muscle activation in real time. Includes real-time smoothing of the raw, noisy sensor data. Written in Java and Kotlin.
+summary: A wearable and phone app for climbers. A Bluetooth Low Energy service streams muscle activation in real time, and the noisy raw sensor data is smoothed as it comes in. Written in Java and Kotlin.
 context: University IoT module
 stack:
   - Java
   - Kotlin
   - Bluetooth Low Energy
-order: 3
+order: 4
 ---
 
 <!-- Reserved for a future case study. -->
