@@ -4,7 +4,8 @@ summary: Built and compared three image-classification approaches in MATLAB. A R
 context: University computer vision module
 role: Pair project
 metrics:
-  - 94% test accuracy (ResNet-18)
+  - 94% accuracy, scene recognition (ResNet-18)
+  - 97% accuracy, hand gestures (SVM)
 stack:
   - MATLAB
   - ResNet-18

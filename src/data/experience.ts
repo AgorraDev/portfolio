@@ -40,10 +40,13 @@ export const experience: TimelineEntry[] = [
     end: 'Present',
     summary:
       "Running day-to-day operations on shift. When the payment system has gone wrong I've fixed the cause, not just the symptom, and I wrote the SOP documentation.",
+    bullets: [
+      'Proposed a management restructure that led to three new full-time management roles replacing the old hierarchy.',
+    ],
   },
   {
     kind: 'education',
-    title: 'MSc Computing Science',
+    title: 'MSc Computing Science (Distinction)',
     org: 'University of East Anglia',
     start: 'Sept 2025',
     end: 'Sept 2026',
@@ -63,7 +66,8 @@ export const experience: TimelineEntry[] = [
     org: 'Santander',
     start: '',
     end: '',
-    summary: '£2,000 for upcycling discarded festival equipment into bags.',
+    summary:
+      '£2,000 business grant from UEA Enterprise, for upcycling discarded festival equipment into bags.',
   },
   {
     kind: 'award',
@@ -71,5 +75,6 @@ export const experience: TimelineEntry[] = [
     org: 'University of East Anglia',
     start: '',
     end: '',
+    summary: 'Competitive scholarship awarded in support of my MSc.',
   },
 ];

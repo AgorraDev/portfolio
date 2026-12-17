@@ -6,6 +6,8 @@ stack:
   - Java
   - Kotlin
   - Bluetooth Low Energy
+  - ESP32
+  - MyoWare EMG sensor
 order: 4
 ---
 

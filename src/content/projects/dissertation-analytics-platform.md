@@ -4,7 +4,8 @@ summary: Flags anomalies in public Open Power System Data solar and green-energy
 context: MSc dissertation
 role: Solo project
 metrics:
-  - 51 pytest tests
+  - 80% backend test coverage (pytest)
+  - ~80k rows of hourly data
 stack:
   - Python
   - FastAPI

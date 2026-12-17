@@ -13,7 +13,11 @@ export const site = {
   hookDetail:
     'Studying how people think and behave taught me to design for the way people actually use software.',
   // Short proof row under the hero lead. Only facts already shown elsewhere on the page.
-  proof: ['MSc Computing Science, UEA', 'Live Stripe store', '700+ automated tests'] as string[],
+  proof: [
+    'MSc Computing Science (Distinction), UEA',
+    'Live Stripe store',
+    '700+ automated tests',
+  ] as string[],
   // About section paragraphs.
   about: [
     'I started in Psychology, studying how people think, decide and behave, and learning to question data before believing it. Both came with me into an MSc in computing. I design for how people really use a system, and I make its decisions explainable: in my dissertation platform, every row carries a trace ID, so an operator can see why and when the system flagged it.',
