@@ -8,6 +8,7 @@ stack:
   - Bluetooth Low Energy
   - ESP32
   - MyoWare EMG sensor
+videoUrl: https://www.youtube.com/watch?v=Uto7C3RD4NQ
 order: 4
 ---
 
