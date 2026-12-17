@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // TODO: replace with the real workers.dev URL after first deploy (or the custom domain later).
 // Also update the Sitemap line in public/robots.txt when this changes.
-const SITE_URL = 'https://portfolio.example.workers.dev';
+const SITE_URL = 'https://www.hagenannan.com';
 
 export default defineConfig({
   site: SITE_URL,
